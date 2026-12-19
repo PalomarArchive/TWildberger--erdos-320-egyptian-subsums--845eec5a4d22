@@ -1,0 +1,130 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #320: Distinct Egyptian Fraction Subsums'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization matching Google DeepMind's
+    FormalConjectures/ErdosProblems/320.lean token-for-token on namespace Erdos320, all
+    definitions (S, depth, erdos_320.answer), and both theorem statements:
+    (1) Erdos320.erdos_320: log (S N) =Θ[atTop] erdos_320.answer, where
+    erdos_320.answer N = (N / log N) * prod_{j=3}^{depth N} log^[j] N and
+    depth N = sInf {k | log^[k] N < exp 1}; and
+    (2) Erdos320.erdos_320.variants.lower: the explicit Bettin–Grenié–Molteni–Sanna (2025,
+    arXiv:2509.10030) lower bound log (S N) >= (N / log N) * (2 * log 2 * (1 - (3/2) / log^[k] N)
+    * prod_{i=3}^k log^[i] N) for all k >= 4 with log^[i] N >= 3/2 for all i <= k.
+    The upper half follows Bleicher–Erdős (1976) and Bloom's induction on erdosproblems.com/320
+    using elementary Chebyshev bounds and summation by parts without requiring the Prime Number
+    Theorem. The lower half is proved completely unconditionally with shift c = 1/2 by formalizing
+    a self-contained effective Prime Number Theorem (pi(x) >= x / log x for x >= exp(10^16 + 2))
+    from an explicit zero-free region and contour-shifted Perron formula, paired with explicit
+    Chebyshev bounds, a 1,492-prime certificate table up to 12,497, a 3-piece analytic
+    antiderivative bootstrap on [log 39.5, 40], and BGMS25 Lemmas 6C, 7C, 8C, and 9C.
+    Uses zero sorrys, zero custom axioms (strictly {propext, Classical.choice, Quot.sound}),
+    and zero native_decide.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.NT
+  - math.LO
+  msc2020:
+  - '11D68'
+  - '11N05'
+  - '68V20'
+sources:
+- title: 'A lower bound for the number of Egyptian fractions'
+  authors:
+  - Sandro Bettin
+  - Loïc Grenié
+  - Giuseppe Molteni
+  - Carlo Sanna
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2509.10030
+  location: https://arxiv.org/abs/2509.10030
+  note: >-
+    Proves the explicit iterated-logarithm lower bound Erdos320.erdos_320.variants.lower and the
+    lower half of Erdos320.erdos_320 via Lemmas 1C–9C (adapted with shift c = 1/2 and paired with
+    a self-contained effective PNT for x >= exp(10^16 + 2) and explicit Chebyshev bootstrapping).
+- title: 'Denominators of Egyptian fractions, II'
+  authors:
+  - Michael N. Bleicher
+  - Paul Erdős
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/320
+  location: 'Illinois J. Math. 20 (1976), 598-613'
+  note: >-
+    Provides the iterative smooth-LCM vs. large-prime-factor denominator bound underlying the upper
+    half of Erdos320.erdos_320 (following Thomas Bloom's summation-by-parts exposition on
+    erdosproblems.com/320).
+- title: 'Erdős Problem #320'
+  authors:
+  - Thomas Bloom
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/320
+  location: https://www.erdosproblems.com/320
+  note: >-
+    Exposition of the matching upper-bound induction and statement of the lower bound from BGMS25.
+- title: 'FormalConjectures/ErdosProblems/320.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/320.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/320.lean
+  license: Apache-2.0
+  note: >-
+    Verbatim specification mirrored in Challenge.lean and Solution.lean (namespace Erdos320,
+    S, depth, erdos_320.answer, erdos_320, erdos_320.variants.lower).
+status:
+  scope: >-
+    Complete unconditional proofs of Erdos320.erdos_320 and Erdos320.erdos_320.variants.lower
+    in stock Mathlib Lean 4.36.0 with 0 sorrys, 0 custom axioms, and 0 native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean, external
+      leanchecker --fresh Solution replay, check-lean-sources.py, and validate-formalization.rb.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for token-for-token declaration alignment with FormalConjectures/ErdosProblems/320.lean,
+    unconditional effective-PNT and Chebyshev grounding, zero native_decide hygiene, and standard
+    axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos320
+  statements:
+  - source: 'FormalConjectures/ErdosProblems/320.lean (Erdős Problem #320, asymptotic order of log S(N))'
+    lean: Erdos320.erdos_320
+    module: Solution
+    status: proved
+    note: 'Proves (fun N : ℕ ↦ log (S N)) =Θ[atTop] erdos_320.answer unconditionally.'
+  - source: 'FormalConjectures/ErdosProblems/320.lean (BGMS25 explicit lower bound)'
+    lean: Erdos320.erdos_320.variants.lower
+    module: Solution
+    status: proved
+    note: >-
+      Proves (N / log N) * (2 * log 2 * (1 - 3 / 2 / log^[k] N) * ∏ i ∈ Icc 3 k, log^[i] N) <= log (S N)
+      unconditionally for all k >= 4 with ∀ i ≤ k, 3 / 2 ≤ log^[i] N.
+acknowledgements: >-
+  Mathematical credit belongs to Paul Erdős, Michael N. Bleicher, Ronald L. Graham, Sandro Bettin,
+  Loïc Grenié, Giuseppe Molteni, Carlo Sanna, and Thomas Bloom (for the summation-by-parts
+  upper-bound exposition on erdosproblems.com/320). Specification sourced from Google DeepMind's
+  Formal Conjectures library (FormalConjectures/ErdosProblems/320.lean, Apache-2.0).
